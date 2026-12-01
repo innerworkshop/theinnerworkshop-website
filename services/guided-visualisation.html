@@ -145,23 +145,31 @@
             </div>
           </div>
 
-          <audio id="relaxation-audio" style="display:none;">
+          <audio id="relaxation-audio" controls style="width:100%;margin:0.5rem 0;">
             <source src="../Deep-Relaxation-MP3.mp3" type="audio/mpeg">
           </audio>
-          <p style="font-size:0.8rem;color:var(--text-mid);text-align:center;margin:0;">Click the image to play &nbsp;·&nbsp; <a href="../Deep-Relaxation-MP3.mp3" download="Deep-Relaxation.mp3" style="color:var(--teal);">Download audio</a></p>
+          <p style="font-size:0.8rem;color:var(--text-mid);text-align:center;margin:0;"><a href="../Deep-Relaxation-MP3.mp3" download="Deep-Relaxation.mp3" style="color:var(--teal);">Download audio</a></p>
 
           <script>
+            var audioPlaying = false;
             function toggleAudio() {
               var audio = document.getElementById('relaxation-audio');
               var play = document.getElementById('icon-play');
               var pause = document.getElementById('icon-pause');
               var overlay = document.getElementById('play-overlay');
-              if (audio.paused) {
-                audio.play();
+              if (!audioPlaying) {
+                audioPlaying = true;
                 play.style.display = 'none';
                 pause.style.display = 'block';
                 overlay.style.background = 'rgba(0,0,0,0.08)';
+                audio.play().catch(function() {
+                  audioPlaying = false;
+                  play.style.display = 'block';
+                  pause.style.display = 'none';
+                  overlay.style.background = 'rgba(0,0,0,0.18)';
+                });
               } else {
+                audioPlaying = false;
                 audio.pause();
                 play.style.display = 'block';
                 pause.style.display = 'none';
