@@ -128,6 +128,54 @@
         <h2 style="margin:2rem 0 1rem;">Can Guided Meditation & Self-Hypnosis Help Recovery After Surgery?</h2>
         <p>Research consistently shows that the mind-body connection plays a significant role in physical recovery. Guided visualisation and self-hypnosis have been shown to reduce anxiety, lower pain perception, support immune function, and improve sleep quality — all of which are critical to healing. When you are deeply relaxed, your body is in its optimal state for repair and restoration.</p>
 
+        <!-- Free taster audio -->
+        <div style="background:var(--cream);border:1px solid var(--circle);border-radius:16px;padding:2rem;margin-top:2rem;">
+          <h3 style="margin-bottom:0.5rem;color:var(--teal-dark);">Try a Free Deep Relaxation Audio</h3>
+          <p style="font-size:0.9rem;color:var(--text-mid);margin-bottom:1.2rem;">Experience the gentle power of guided visualisation for yourself. This free recording guides you into a state of deep relaxation — a wonderful place to start, whatever you are navigating.</p>
+
+          <!-- Clickable image player -->
+          <div style="position:relative;cursor:pointer;border-radius:12px;overflow:hidden;margin-bottom:1rem;" onclick="toggleAudio()" title="Click to play">
+            <img src="../deep-relaxation-cover.jpg" alt="Peaceful landscape — click to play the deep relaxation audio" style="width:100%;display:block;border-radius:12px;" />
+            <!-- Play/pause overlay -->
+            <div id="play-overlay" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.18);transition:background 0.2s;">
+              <div id="play-icon" style="width:64px;height:64px;background:rgba(255,255,255,0.88);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.25);">
+                <svg id="icon-play" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="var(--teal,#2a6b78)"><polygon points="5,3 19,12 5,21"/></svg>
+                <svg id="icon-pause" xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="var(--teal,#2a6b78)" style="display:none;"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <audio id="relaxation-audio" style="display:none;">
+            <source src="../Deep-Relaxation_MP3.mp3" type="audio/mpeg">
+          </audio>
+          <p style="font-size:0.8rem;color:var(--text-mid);text-align:center;margin:0;">Click the image to play &nbsp;·&nbsp; <a href="../Deep-Relaxation_MP3.mp3" download style="color:var(--teal);">Download audio</a></p>
+
+          <script>
+            function toggleAudio() {
+              var audio = document.getElementById('relaxation-audio');
+              var play = document.getElementById('icon-play');
+              var pause = document.getElementById('icon-pause');
+              var overlay = document.getElementById('play-overlay');
+              if (audio.paused) {
+                audio.play();
+                play.style.display = 'none';
+                pause.style.display = 'block';
+                overlay.style.background = 'rgba(0,0,0,0.08)';
+              } else {
+                audio.pause();
+                play.style.display = 'block';
+                pause.style.display = 'none';
+                overlay.style.background = 'rgba(0,0,0,0.18)';
+              }
+            }
+            document.getElementById('relaxation-audio').addEventListener('ended', function() {
+              document.getElementById('icon-play').style.display = 'block';
+              document.getElementById('icon-pause').style.display = 'none';
+              document.getElementById('play-overlay').style.background = 'rgba(0,0,0,0.18)';
+            });
+          </script>
+        </div>
+
         <div style="background:var(--cream);border:1px solid var(--circle);border-radius:16px;padding:2rem;margin-top:2rem;">
           <h3 style="margin-bottom:0.75rem;">Ready to begin your healing journey?</h3>
           <p style="font-size:0.95rem;">Whether you would like a standalone recording or would like to explore hypnotherapy sessions, I would love to support you. Get in touch today to find out which option is right for you.</p>
