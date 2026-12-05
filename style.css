@@ -130,7 +130,7 @@ nav {
 /* ---- DROPDOWN NAV ---- */
 .nav-links li { position: relative; }
 
-.nav-dropdown { display: none; }
+.nav-dropdown { display: list-item; }
 
 .dropdown-menu {
   display: none;
