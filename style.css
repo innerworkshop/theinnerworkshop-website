@@ -127,6 +127,17 @@ nav {
 
 .nav-cta:hover { background: var(--teal-dark) !important; color: var(--white) !important; }
 
+/* Breadcrumb trails use <nav> too - stop them picking up the sticky menu-bar styles,
+   which made them sit on top of the Support dropdown */
+nav.breadcrumb {
+  position: static;
+  z-index: auto;
+  background: none;
+  backdrop-filter: none;
+  border-bottom: none;
+  padding: 0;
+}
+
 /* ---- DROPDOWN NAV ---- */
 .nav-links li { position: relative; }
 
@@ -163,8 +174,19 @@ nav {
   background: var(--cream);
 }
 
-/* Show on hover (desktop) */
-.nav-links li:hover .dropdown-menu { display: block; }
+/* Invisible bridge over the gap so the menu stays open while the mouse moves down */
+.dropdown-menu::before {
+  content: "";
+  position: absolute;
+  top: -1.5rem;
+  left: 0;
+  right: 0;
+  height: 1.5rem;
+}
+
+/* Show on hover or keyboard focus (desktop) */
+.nav-links li:hover .dropdown-menu,
+.nav-links li:focus-within .dropdown-menu { display: block; }
 
 /* Arrow indicator */
 .nav-dropdown > a::after {
@@ -186,7 +208,10 @@ nav {
     margin-top: 0.3rem;
     display: none;
   }
-  .dropdown-menu.open { display: block; }
+  .nav-links li:hover .dropdown-menu,
+  .nav-links li:focus-within .dropdown-menu { display: none; }
+  .dropdown-menu::before { display: none; }
+  .dropdown-menu.open { display: block !important; }
   .nav-dropdown > a::after { content: " ▾"; }
   .nav-dropdown.open > a::after { content: " ▴"; }
 }
