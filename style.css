@@ -59,7 +59,7 @@ img { max-width: 100%; display: block; }
 nav {
   position: sticky;
   top: 0;
-  z-index: 100;
+  z-index: 1000;
   background: rgba(245, 240, 232, 0.95);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--circle);
@@ -144,7 +144,7 @@ nav {
   box-shadow: 0 8px 24px rgba(42,107,120,0.12);
   min-width: 210px;
   padding: 0.5rem 0;
-  z-index: 200;
+  z-index: 1100;
   white-space: nowrap;
 }
 
