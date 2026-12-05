@@ -8,9 +8,33 @@ if (hamburger) {
   });
 }
 
+// Mobile dropdown toggle — tap the parent link to open/close
+document.querySelectorAll('.nav-dropdown > a').forEach(link => {
+  link.addEventListener('click', (e) => {
+    // Only intercept on mobile (hamburger visible)
+    if (window.innerWidth <= 900) {
+      e.preventDefault();
+      const parent = link.parentElement;
+      const menu = parent.querySelector('.dropdown-menu');
+      const isOpen = menu.classList.contains('open');
+      // Close all dropdowns first
+      document.querySelectorAll('.dropdown-menu.open').forEach(m => m.classList.remove('open'));
+      document.querySelectorAll('.nav-dropdown.open').forEach(m => m.classList.remove('open'));
+      if (!isOpen) {
+        menu.classList.add('open');
+        parent.classList.add('open');
+      }
+    }
+  });
+});
+
 // Close nav on link click (mobile)
 document.querySelectorAll('.nav-links a').forEach(link => {
-  link.addEventListener('click', () => navLinks.classList.remove('open'));
+  link.addEventListener('click', (e) => {
+    // Don't close if it's a dropdown parent on mobile
+    if (link.closest('.nav-dropdown') && link.parentElement.classList.contains('nav-dropdown') && window.innerWidth <= 900) return;
+    navLinks.classList.remove('open');
+  });
 });
 
 // Active nav link
