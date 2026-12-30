@@ -14,6 +14,7 @@
       grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 2rem;
       margin-top: 2rem;
+      align-items: start;
     }
     .cost-card {
       background: var(--white);
@@ -22,6 +23,7 @@
       overflow: hidden;
       transition: all 0.3s;
     }
+    .costs-grid > .cost-card:nth-child(3) { grid-column: 1 / -1; }
     .cost-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow); }
     .cost-card-header {
       background: linear-gradient(135deg, var(--teal), var(--teal-light));
@@ -165,8 +167,15 @@
           <div class="cost-card-body">
             <div class="price-row">
               <div class="price-label">
-                <strong>Six-week block</strong>
-                <span>Children (7–12) and teens (13–18) · six sessions of 45 minutes · up to three audios included</span>
+                <strong>Six-week block: children (7–12)</strong>
+                <span>Six sessions of 30 minutes · up to three audios included</span>
+              </div>
+              <div class="price-amount">£225</div>
+            </div>
+            <div class="price-row">
+              <div class="price-label">
+                <strong>Six-week block: teens (13–18)</strong>
+                <span>Six sessions of 45 minutes · up to three audios included</span>
               </div>
               <div class="price-amount">£295</div>
             </div>
@@ -179,7 +188,7 @@
             </div>
             <div class="how-many">
               <h4>Good to know</h4>
-              <p>The price is £295 for both age groups. For teens (13–18), six sessions bought individually would be £330, so the block saves £35. For children (7–12), it includes six longer 45-minute sessions and up to three short audios. Payment can be split in two. The same price applies whichever theme your child works on. <a href="children-programmes.html">See what is included →</a></p>
+              <p>For children (7–12), six 30-minute sessions bought individually would be £270, so the block saves £45. For teens (13–18), six 45-minute sessions bought individually would be £330, so the block saves £35. Both include up to three short audios. Payment can be split in two. The same price applies whichever theme your child works on. <a href="children-programmes.html">See what is included →</a></p>
             </div>
           </div>
         </div>
