@@ -11,10 +11,23 @@
   <style>
     .costs-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 2rem;
-      margin-top: 2rem;
-      align-items: start;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+      align-items: stretch;
+    }
+    .costs-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 820px; margin-left: auto; margin-right: auto; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; align-items: stretch; }
+    .info-grid.two { grid-template-columns: repeat(2, 1fr); }
+    .info-box { background: var(--white); border: 1px solid var(--circle); border-radius: 16px; padding: 1.5rem; }
+    .info-box h3 { font-size: 1.2rem; color: var(--teal-dark); margin-bottom: 0.6rem; }
+    .info-box p { font-size: 0.92rem; color: var(--text-dark); margin: 0; }
+    .cost-heading { text-align: center; margin: 3rem 0 0.5rem; }
+    .cost-heading:first-child { margin-top: 0; }
+    .cost-sub { text-align: center; color: var(--text-dark); max-width: 640px; margin: 0 auto 0.5rem; font-size: 0.95rem; }
+    .card-note { font-size: 0.88rem; color: var(--text-dark); margin: 0.9rem 0 0; }
+    @media (max-width: 900px) {
+      .costs-grid, .costs-grid.two, .info-grid, .info-grid.two { grid-template-columns: 1fr; max-width: none; }
     }
     .cost-card {
       background: var(--white);
@@ -22,12 +35,13 @@
       border-radius: 20px;
       overflow: hidden;
       transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
     }
-    .costs-grid > .cost-card:nth-child(3) { grid-column: 1 / -1; }
     .cost-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px var(--shadow); }
     .cost-card-header {
       background: linear-gradient(135deg, var(--teal), var(--teal-light));
-      padding: 1.8rem 2rem;
+      padding: 1.3rem 1.5rem;
       color: var(--white);
     }
     .cost-card-header.sage {
@@ -38,22 +52,22 @@
     }
     .cost-card-header h2 { color: var(--white); font-size: 1.6rem; margin-bottom: 0.25rem; }
     .cost-card-header.soft h2 { color: var(--teal-dark); }
-    .cost-card-header p { color: rgba(255,255,255,0.85); font-size: 0.85rem; margin: 0; }
-    .cost-card-header.soft p { color: var(--text-mid); }
-    .cost-card-body { padding: 2rem; }
+    .cost-card-header p { color: #fff; font-size: 0.88rem; margin: 0; }
+    .cost-card-header.soft p { color: var(--text-dark); }
+    .cost-card-body { padding: 1.2rem 1.5rem 1.5rem; flex: 1; }
 
     .price-row {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 1rem 0;
+      padding: 0.8rem 0;
       border-bottom: 1px solid var(--circle);
       gap: 1rem;
     }
     .price-row:last-of-type { border-bottom: none; }
-    .price-label { font-size: 0.92rem; color: var(--text-mid); flex: 1; }
+    .price-label { font-size: 0.95rem; color: var(--text-dark); flex: 1; }
     .price-label strong { display: block; color: var(--text-dark); margin-bottom: 0.15rem; }
-    .price-label span { font-size: 0.82rem; color: var(--text-light); }
+    .price-label span { font-size: 0.85rem; color: var(--text-mid); }
     .price-amount {
       font-family: 'Cormorant Garamond', serif;
       font-size: 1.6rem;
@@ -94,8 +108,8 @@
       align-items: flex-start;
       gap: 0.6rem;
       padding: 0.4rem 0;
-      font-size: 0.88rem;
-      color: var(--text-mid);
+      font-size: 0.92rem;
+      color: var(--text-dark);
       border-bottom: 1px solid rgba(184,212,192,0.35);
     }
     .includes-list li:last-child { border-bottom: none; }
@@ -156,80 +170,35 @@
 
   <section>
     <div class="container">
-      <div class="costs-grid">
+      <h2 class="cost-heading">Individual sessions</h2>
+      <p class="cost-sub">Prices for one-to-one sessions. Everyone is welcome to arrange a free introductory call first.</p>
 
-        <!-- Calm and Confident -->
-        <div class="cost-card fade-in">
-          <div class="cost-card-header soft">
-            <h2>Calm and Confident</h2>
-            <p>Six-week programme for children and young people</p>
-          </div>
-          <div class="cost-card-body">
-            <div class="price-row">
-              <div class="price-label">
-                <strong>Six-week block: children (7–12)</strong>
-                <span>Six sessions of 30 minutes · up to three audios included</span>
-              </div>
-              <div class="price-amount">£225</div>
-            </div>
-            <div class="price-row">
-              <div class="price-label">
-                <strong>Six-week block: teens (13–18)</strong>
-                <span>Six sessions of 45 minutes · up to three audios included</span>
-              </div>
-              <div class="price-amount">£295</div>
-            </div>
-            <div class="price-row">
-              <div class="price-label">
-                <strong>Introductory call</strong>
-                <span>Free, around 15–20 minutes</span>
-              </div>
-              <div class="price-amount">Free</div>
-            </div>
-            <div class="how-many">
-              <h4>Good to know</h4>
-              <p>For children (7–12), six 30-minute sessions bought individually would be £270, so the block saves £45. For teens (13–18), six 45-minute sessions bought individually would be £330, so the block saves £35. Both include up to three short audios. Payment can be split in two. The same price applies whichever theme your child works on. <a href="children-programmes.html">See what is included →</a></p>
-            </div>
-          </div>
-        </div>
+      <div class="costs-grid">
 
         <!-- EFT -->
         <div class="cost-card fade-in">
           <div class="cost-card-header">
             <h2>EFT Tapping</h2>
-            <p>Emotional Freedom Technique — all ages</p>
+            <p>Emotional Freedom Technique · all ages</p>
           </div>
           <div class="cost-card-body">
             <div class="price-row">
-              <div class="price-label">
-                <strong>Adult</strong>
-                <span>Full session · approx. 1 hour</span>
-              </div>
+              <div class="price-label"><strong>Adult</strong><span>Approx. 1 hour</span></div>
               <div class="price-amount">£70</div>
             </div>
             <div class="price-row">
-              <div class="price-label">
-                <strong>Child (up to age 12)</strong>
-                <span>Full session · approx. 30–40 minutes</span>
-              </div>
+              <div class="price-label"><strong>Child (up to age 12)</strong><span>Approx. 30–40 minutes</span></div>
               <div class="price-amount">£45</div>
             </div>
             <div class="price-row">
-              <div class="price-label">
-                <strong>Teen (age 13–18)</strong>
-                <span>Full session · approx. 45 minutes</span>
-              </div>
+              <div class="price-label"><strong>Teen (age 13–18)</strong><span>Approx. 45 minutes</span></div>
               <div class="price-amount">£55</div>
             </div>
-
-            <div class="how-many">
-              <h4>How many sessions will I need?</h4>
-              <p>This varies from person to person. Those who haven't had the issue for long, or who have good insight into it, may only need a few sessions. On average, clients have between 3 and 6 sessions. Following any suggestions between sessions will help speed up the process.</p>
-            </div>
+            <p class="card-note">Written parent or carer consent is needed for under-18s.</p>
           </div>
         </div>
 
-        <!-- RTT -->
+        <!-- Hypnotherapy -->
         <div class="cost-card fade-in">
           <div class="cost-card-header sage">
             <h2>Hypnotherapy</h2>
@@ -237,67 +206,72 @@
           </div>
           <div class="cost-card-body">
             <div class="price-row">
-              <div class="price-label">
-                <strong>Initial Adult Session</strong>
-                <span>Full session · 90 minutes to 2 hours</span>
-              </div>
+              <div class="price-label"><strong>Initial adult session</strong><span>90 minutes to 2 hours</span></div>
               <div class="price-amount">£175</div>
             </div>
             <div class="price-row">
-              <div class="price-label">
-                <strong>Follow-up Adult Sessions</strong>
-                <span>Subsequent sessions · 1–1.5 hours</span>
-              </div>
+              <div class="price-label"><strong>Follow-up adult sessions</strong><span>1–1.5 hours</span></div>
               <div class="price-amount">£125</div>
             </div>
             <div class="price-row">
-              <div class="price-label">
-                <strong>Teen (ages 13–18)</strong>
-                <span>Full session · approx. 1 hour</span>
-              </div>
+              <div class="price-label"><strong>Teen (age 13–18)</strong><span>Approx. 1 hour</span></div>
               <div class="price-amount">£100</div>
             </div>
+            <p class="card-note">The initial adult session includes an intake conversation, a personalised audio recording and three weeks of follow-up. Written parent or carer consent is needed for under-18s. <a href="services.html">See what I work with →</a></p>
+          </div>
+        </div>
 
-            <div class="includes-box">
-              <h4>Your initial adult session includes:</h4>
-              <ul class="includes-list">
-                <li><span class="tick">✓</span> <strong>30 min intake conversation</strong> — we dive into your needs and what you want to transform, tailoring the session for maximum impact. Often done in a 30 minute Zoom call prior to the session.</li>
-                <li><span class="tick">✓</span> <strong>60–90 min hypnosis session</strong> — a deeply relaxed, focused state where we explore unhelpful beliefs and build new ways of responding</li>
-                <li><span class="tick">✓</span> <strong>Personalised audio recording</strong> (~15 mins) — a bespoke recording to listen to daily for 21 days, supporting the reprogramming work done in session</li>
-                <li><span class="tick">✓</span> <strong>Weekly follow-up for 3 weeks</strong> — a check-in by text or short call (max. 15 mins) so you're supported after your session</li>
-              </ul>
-              <p style="font-size:0.82rem;color:var(--text-light);margin-top:0.75rem;margin-bottom:0;">I often integrate EFT/tapping as an additional tool within hypnotherapy sessions where appropriate.</p>
+        <!-- Reiki -->
+        <div class="cost-card fade-in">
+          <div class="cost-card-header soft">
+            <h2>Reiki</h2>
+            <p>Optional extra · adults only</p>
+          </div>
+          <div class="cost-card-body">
+            <div class="price-row">
+              <div class="price-label"><strong>Reiki session</strong><span>1 hour</span></div>
+              <div class="price-amount">£60</div>
             </div>
-
-            <div class="includes-box">
-              <h4>Teen sessions (ages 13–18) include:</h4>
-              <ul class="includes-list">
-                <li><span class="tick">✓</span> Written consent from a parent or carer (under 18s)</li>
-                <li><span class="tick">✓</span> Introduction to mindfulness and grounding techniques</li>
-                <li><span class="tick">✓</span> The importance of positive self-talk</li>
-                <li><span class="tick">✓</span> A short, bespoke meditation recording</li>
-              </ul>
-            </div>
-
-            <div class="includes-box">
-              <h4>What I work with</h4>
-              <ul class="includes-list">
-                <li><span class="tick">✓</span> Confidence and self-esteem</li>
-                <li><span class="tick">✓</span> Everyday worries, stress and anxiety</li>
-                <li><span class="tick">✓</span> Specific fears and phobias</li>
-                <li><span class="tick">✓</span> Exam and performance nerves, and unwanted habits</li>
-              </ul>
-              <p style="font-size:0.82rem;color:var(--text-light);margin-top:0.75rem;margin-bottom:0;">I do not work with trauma or PTSD, depression, eating difficulties, self-harm, or anything needing clinical support, and I will help you find the right help if needed.</p>
-            </div>
-
-            <div class="how-many">
-              <h4>How many sessions will I need?</h4>
-              <p>Some clients find that one session is sufficient to see meaningful change. Where it isn't, we can schedule a 2nd and/or 3rd session. It is extremely rare that more than 3 sessions are needed.</p>
-            </div>
+            <p class="card-note">A gentle, optional complement to EFT or hypnotherapy, and also available on its own. Not offered to children, young people or in schools. <a href="services.html#reiki">Learn more about Reiki →</a></p>
           </div>
         </div>
 
       </div>
+
+      <h2 class="cost-heading">Calm and Confident six-week programmes</h2>
+      <p class="cost-sub">A six-week programme for children and teens, using EFT tapping, positive self-talk, guided visualisation and gentle relaxation. Up to three short audios are included.</p>
+
+      <div class="costs-grid two">
+        <div class="cost-card fade-in">
+          <div class="cost-card-header soft">
+            <h2>Children (7–12)</h2>
+            <p>Six sessions of 30 minutes</p>
+          </div>
+          <div class="cost-card-body">
+            <div class="price-row">
+              <div class="price-label"><strong>Six-week block</strong><span>Up to three audios included</span></div>
+              <div class="price-amount">£225</div>
+            </div>
+            <p class="card-note">Six single sessions would be £270, so the block saves £45.</p>
+          </div>
+        </div>
+        <div class="cost-card fade-in">
+          <div class="cost-card-header soft">
+            <h2>Teens (13–18)</h2>
+            <p>Six sessions of 45 minutes</p>
+          </div>
+          <div class="cost-card-body">
+            <div class="price-row">
+              <div class="price-label"><strong>Six-week block</strong><span>Up to three audios included</span></div>
+              <div class="price-amount">£295</div>
+            </div>
+            <p class="card-note">Six single sessions would be £330, so the block saves £35.</p>
+          </div>
+        </div>
+      </div>
+      <p style="text-align:center;margin:1.2rem auto 0;max-width:640px;color:var(--text-dark);font-size:0.92rem;">Payment can be split in two, and the price is the same whichever theme your child works on. The introductory call is free (around 15–20 minutes). <a href="children-programmes.html">See what is included →</a></p>
+
+      <div style="height:2.5rem;"></div>
 
       <!-- Bespoke Healing Recordings -->
       <div class="reiki-note fade-in" style="margin-bottom:2rem;">
@@ -333,16 +307,6 @@
           <div style="background:#f0f7f8;border:1px solid var(--circle);border-radius:10px;padding:1rem 1.2rem;margin-top:0.75rem;">
             <p style="font-size:0.875rem;margin:0;"><strong style="color:var(--teal-dark);">A note for hypnotherapy clients:</strong> Your hypnotherapy session already includes a personalised audio recording as part of the package — created specifically for you and included in the session fee. The standalone recordings above are a separate offering, designed for those in recovery from surgery or illness who may not be undertaking a full RTT programme.</p>
           </div>
-        </div>
-      </div>
-
-      <!-- Reiki — presented as a gentle add-on -->
-      <div class="reiki-note fade-in">
-        <div class="icon">✨</div>
-        <div>
-          <h3>Reiki — an optional extra for adults</h3>
-          <p>For adults only, Reiki is available as a gentle, optional complement to your therapeutic work. It offers a chance to completely switch off, calm your nervous system, release tension, and deeply relax in a peaceful healing space. Many clients find it a wonderful way to support the emotional work done in EFT or hypnotherapy sessions — and it is also available on its own. Reiki is not offered to children, young people or in schools.</p>
-          <p style="margin-top:0.75rem;margin-bottom:0;"><strong style="color:var(--teal-dark);">1 hour Reiki session: £60</strong> &nbsp;·&nbsp; <a href="services.html#reiki">Learn more about Reiki →</a></p>
         </div>
       </div>
 
