@@ -40,32 +40,6 @@
     .info-card ul li:last-child { border-bottom: none; }
     .info-card .tick { color: var(--sage); flex-shrink: 0; }
 
-    .calendly-placeholder {
-      background: var(--white);
-      border: 1px solid var(--circle);
-      border-radius: 20px;
-      min-height: 600px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 3rem;
-    }
-    .calendly-placeholder .icon { font-size: 3rem; margin-bottom: 1rem; }
-    .calendly-placeholder h3 { margin-bottom: 0.75rem; }
-    .calendly-placeholder p { font-size: 0.9rem; color: var(--text-mid); max-width: 400px; }
-    .calendly-placeholder code {
-      display: block;
-      background: rgba(184,212,192,0.2);
-      border: 1px solid var(--circle);
-      border-radius: 8px;
-      padding: 1rem;
-      font-size: 0.8rem;
-      color: var(--teal-dark);
-      margin-top: 1.5rem;
-      text-align: left;
-    }
   </style>
   <link rel="icon" type="image/x-icon" href="favicon.ico" />
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
@@ -100,10 +74,10 @@
       <span class="section-label">Booking</span>
       <h1>Book a Session</h1>
       <div class="divider"></div>
-      <p>Sessions must be booked via email, or you can book a call to discuss availability via Calendly.</p>
+      <p>Sessions must be booked via email. Please email or WhatsApp me to arrange a free introductory call.</p>
       <div style="margin-top:1.2rem;display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;">
         <a href="mailto:hello@theinnerworkshop.co.uk" class="btn-primary">Email to Book</a>
-        <a href="https://calendly.com/hello-theinnerworkshop" target="_blank" class="btn-secondary">Book a Call via Calendly →</a>
+        <a href="contact.html" class="btn-secondary">Contact me →</a>
       </div>
     </div>
   </div>
@@ -135,10 +109,13 @@
 
         </div>
 
-        <!-- CALENDLY EMBED -->
+        <!-- CONTACT -->
         <div class="fade-in">
-          <div class="calendly-inline-widget" data-url="https://calendly.com/hello-theinnerworkshop" style="min-width:320px;height:700px;border-radius:20px;overflow:hidden;border:1px solid var(--circle);"></div>
-          <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+          <div class="info-card">
+            <h3>Arrange a free introductory call</h3>
+            <p style="font-size:0.95rem;color:var(--text-mid);">Please email or WhatsApp me to arrange a free introductory call.</p>
+            <a href="contact.html" class="btn-primary">Get in Touch</a>
+          </div>
         </div>
 
       </div>
